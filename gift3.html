@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 3 - Balloon Memories</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe6e6, #fff0eb);
+    overflow-y: auto; 
+    text-align: center;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Floating hearts & kisses */
+  .floating {
+    position: absolute;
+    font-size: 28px;
+    animation: floatUp 6s linear infinite, sway 3s ease-in-out infinite alternate;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 2px 2px 3px #800000; 
+  }
+  .heart { color: #ff004d; }
+  .kiss { color: #cc0000; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+
+  @keyframes sway {
+    0% { transform: translateX(0px) rotate(-10deg); }
+    50% { transform: translateX(10px) rotate(10deg); }
+    100% { transform: translateX(0px) rotate(-10deg); }
+  }
+
+  h1 {
+    color: #990033;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.5em;
+    font-weight: 800;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px #ffcccc;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* Balloon grid */
+  .balloon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    grid-gap: 40px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .balloon {
+    width: 120px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .balloon:hover {
+    transform: translateY(-10px) scale(1.1);
+  }
+
+  /* Memory image overlay */
+  #memoryOverlay {
+    position: fixed;
+    top:0; left:0;
+    width: 100%; height:100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    z-index: 10;
+    flex-direction: column;
+  }
+  #memoryOverlay img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    animation: scaleFade 0.5s ease forwards;
+  }
+
+  @keyframes scaleFade {
+    0% { transform: scale(0.5); opacity:0; }
+    100% { transform: scale(1); opacity:1; }
+  }
+
+  /* Close button */
+  #memoryOverlay span {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2em;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    font-size: 25px;
+    animation: explode 1s ease-out forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(0.5) translate(0,0); opacity:1; }
+    100% { transform: scale(1.5) translate(var(--x), var(--y)); opacity:0; }
+  }
+
+  /* Balloon pop */
+  .pop {
+    animation: popAnim 0.5s forwards;
+  }
+  @keyframes popAnim {
+    0% { transform: scale(1) rotate(0deg); opacity:1; }
+    50% { transform: scale(1.5) rotate(20deg); opacity:0.7; }
+    100% { transform: scale(0) rotate(60deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Pop the balloons to see our memories 🎈</h1>
+
+<div class="balloon-grid">
+  <img src="balloon1.png" class="balloon" onclick="showMemory(1,this)">
+  <img src="balloon2.png" class="balloon" onclick="showMemory(2,this)">
+  <img src="balloon3.png" class="balloon" onclick="showMemory(3,this)">
+  <img src="balloon4.png" class="balloon" onclick="showMemory(4,this)">
+  <img src="balloon5.png" class="balloon" onclick="showMemory(5,this)">
+  <img src="balloon6.png" class="balloon" onclick="showMemory(6,this)">
+  <img src="balloon7.png" class="balloon" onclick="showMemory(7,this)">
+  <img src="balloon8.png" class="balloon" onclick="showMemory(8,this)">
+  <img src="balloon9.png" class="balloon" onclick="showMemory(9,this)">
+</div>
+
+<!-- Memory overlay -->
+<div id="memoryOverlay">
+  <span onclick="closeMemory()">×</span>
+  <img id="memoryImg" src="" alt="Memory">
+</div>
+
+<script>
+// Floating hearts & kisses
+const symbols = ["💖","💋","💕","💘","💞"];
+function createFloating() {
+  const f = document.createElement("div");
+  f.className = "floating " + (Math.random() > 0.5 ? "heart" : "kiss");
+  f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  f.style.left = Math.random()*90 + "vw";
+  f.style.top = Math.random()*90 + "vh";
+  f.style.fontSize = (24 + Math.random()*12) + "px";
+  f.style.animationDuration = (5 + Math.random()*4) + "s, " + (3 + Math.random()*2) + "s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(), 7000);
+}
+setInterval(createFloating, 400);
+
+// Show memory with balloon pop + confetti
+function showMemory(n, balloon) {
+  // Balloon pop
+  balloon.classList.add("pop");
+  setTimeout(() => { balloon.classList.remove("pop"); }, 500);
+
+  // Create confetti
+  for(let i=0;i<30;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.textContent = "💖";
+    const x = (Math.random() - 0.5) * 200 + "px";
+    const y = (Math.random() - 0.5) * 200 + "px";
+    c.style.setProperty('--x', x);
+    c.style.setProperty('--y', y);
+    c.style.left = balloon.offsetLeft + balloon.offsetWidth/2 + "px";
+    c.style.top = balloon.offsetTop + balloon.offsetHeight/2 + "px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1000);
+  }
+
+  // Show memory
+  document.getElementById("memoryImg").src = "memory" + n + ".png";
+  document.getElementById("memoryOverlay").style.display = "flex";
+}
+
+// Close memory
+function closeMemory() {
+  document.getElementById("memoryOverlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>

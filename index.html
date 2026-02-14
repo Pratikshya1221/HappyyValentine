@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Surprise ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Sacramento&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background: linear-gradient(to bottom right, #ffe6e6, #fff0eb);
+            text-align: center;
+            font-family: 'Roboto', Arial, sans-serif;
+            padding-top: 60px;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 200px;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 60px;
+            color: #e60000;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #fff;
+        }
+
+        /* Happy Valentine's Day updated */
+        p#special {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;       /* bigger */
+            color: #b30059;        /* dark romantic pop-of-red */
+            margin-bottom: 30px;
+            font-weight: 900;      /* bold */
+            text-shadow: 3px 3px 15px #fff;
+        }
+
+        button {
+            padding: 18px 40px;
+            font-size: 20px;
+            margin: 15px;
+            cursor: pointer;
+            border-radius: 15px;
+            border: none;
+            background-color: #ff4d88;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff1a66;
+        }
+
+        #messages p {
+            font-size: 24px;
+            margin: 15px;
+            color: #cc0055;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px #fff;
+        }
+
+        #valentineButtons {
+            margin-top: 30px;
+            display: none;
+        }
+
+        #noBtn { position: relative; }
+
+        .tinyHeart, .tinyKiss {
+            position: absolute;
+            font-size: 28px;
+            animation: float 5s linear infinite;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .tinyHeart { color: #ff4d88; }
+        .tinyKiss { color: #ff0000; }
+
+        @keyframes float {
+            0% {opacity: 0; transform: translateY(0);}
+            50% {opacity: 1;}
+            100% {opacity: 0; transform: translateY(-500px);}
+        }
+
+        .burstHeart {
+            position: absolute;
+            font-size: 36px;
+            opacity: 1;
+            animation: burst 1s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {transform: scale(0.5) translate(0,0); opacity:1;}
+            100% {transform: scale(1.5) translate(var(--x), var(--y)); opacity:0;}
+        }
+    </style>
+</head>
+<body>
+
+<h1>Hey Love ❤️</h1>
+<p id="special">💖 Happy Valentine's Day! 💖</p>
+
+<button onclick="showMessages()">Open Your Surprise 💌</button>
+
+<div id="messages"></div>
+
+<div id="valentineButtons">
+    <p style="font-size:24px; font-weight:bold; color:#ff3366; margin-bottom:20px;">Ready for your final surprise? 💌</p>
+    <button onclick="yesClick()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNoButton()">No 😏</button>
+</div>
+
+<script>
+let surpriseShown = false; // ensures messages only show once
+
+function showMessages() {
+    if(surpriseShown) return; // if already shown, do nothing
+    surpriseShown = true;
+
+    const messages = [
+        "You make my heart skip a bit 💓",
+        "You are very special to me and I am so lucky and grateful to have you 💕",
+        "You make every day very special and beautiful 🌸",
+        "Thank you for being you and for loving me ❤️",
+        "I love the way you smile and crack silly jokes 😍",
+        "I'm forever yours and you are mine 💖"
+    ];
+
+    const container = document.getElementById("messages");
+    container.innerHTML = "";
+
+    let i = 0;
+    function showNext() {
+        if(i < messages.length){
+            const p = document.createElement("p");
+            p.textContent = messages[i];
+            container.appendChild(p);
+            i++;
+            setTimeout(showNext, 1500);
+        } else {
+            document.getElementById("valentineButtons").style.display = "block";
+            document.getElementById("valentineButtons").scrollIntoView({behavior: "smooth"});
+        }
+    }
+    showNext();
+}
+
+function yesClick() {
+    window.location.href = "valentine.html";
+}
+
+function moveNoButton() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 70 + "%";
+    btn.style.left = Math.random() * 70 + "%";
+}
+
+// Floating hearts and kisses
+for(let i=0; i<30; i++){
+    const heart = document.createElement("div");
+    heart.classList.add("tinyHeart");
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+}
+
+for(let i=0; i<20; i++){
+    const kiss = document.createElement("div");
+    kiss.classList.add("tinyKiss");
+    kiss.textContent = "💋";
+    kiss.style.left = Math.random() * window.innerWidth + "px";
+    kiss.style.top = Math.random() * window.innerHeight + "px";
+    kiss.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(kiss);
+}
+</script>
+
+</body>
+</html>

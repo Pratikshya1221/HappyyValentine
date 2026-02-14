@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 2 - Love Letter</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe6e6, #fff0eb);
+    overflow-y: auto; /* allow vertical scroll */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* start from top */
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Floating hearts & kisses */
+  .floating {
+    position: absolute;
+    font-size: 28px;
+    animation: floatUp 6s linear infinite, sway 3s ease-in-out infinite alternate;
+    opacity: 1; 
+    pointer-events: none;
+    z-index: 1; 
+    text-shadow: 2px 2px 3px #800000; /* dark outline */
+  }
+  .heart { color: #ff004d; }
+  .kiss { color: #cc0000; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+
+  @keyframes sway {
+    0% { transform: translateX(0px) rotate(-10deg); }
+    50% { transform: translateX(10px) rotate(10deg); }
+    100% { transform: translateX(0px) rotate(-10deg); }
+  }
+
+  /* Stylish heading */
+  h1 {
+    color: #990033;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.2em; /* slightly smaller */
+    font-weight: 800;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px #ffcccc;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* Love letter image */
+  #letter {
+    width: 65%; /* slightly smaller */
+    max-width: 550px;
+    display: block;
+    animation: floatImage 2.5s ease-in-out infinite alternate;
+    z-index: 2;
+    border-radius: 12px;
+    margin-bottom: 40px;
+  }
+
+  @keyframes floatImage {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Here is a love letter for you 💌</h1>
+<img src="loveletter.png" id="letter" alt="Love Letter">
+
+<script>
+// Floating hearts & kisses
+const symbols = ["💖","💋","💕","💘","💞"];
+function createFloating() {
+  const f = document.createElement("div");
+  f.className = "floating " + (Math.random() > 0.5 ? "heart" : "kiss");
+  f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  f.style.left = Math.random()*90 + "vw";
+  f.style.top = Math.random()*90 + "vh";
+  f.style.fontSize = (24 + Math.random()*12) + "px";
+  f.style.animationDuration = (5 + Math.random()*4) + "s, " + (3 + Math.random()*2) + "s"; 
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(), 7000);
+}
+setInterval(createFloating, 400);
+</script>
+
+</body>
+</html>

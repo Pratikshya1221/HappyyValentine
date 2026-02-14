@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 6 - Distance Love Finale</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffe6e6, #fff0eb);
+  overflow-x: hidden;
+  text-align: center;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Map styling */
+#map {
+  width: 50%;
+  max-width: 400px;
+  margin: 40px auto 20px auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Floating hearts & kisses */
+.floating {
+  position: absolute;
+  font-size: 28px;
+  animation: floatUp 6s linear infinite, sway 3s ease-in-out infinite alternate;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 2;
+  text-shadow: 2px 2px 5px #660000;
+}
+.heart { color: #ff3366; }
+.kiss { color: #ff0000; }
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+}
+@keyframes sway {
+  0% { transform: translateX(0px) rotate(-10deg); }
+  50% { transform: translateX(10px) rotate(10deg); }
+  100% { transform: translateX(0px) rotate(-10deg); }
+}
+
+/* Messages container */
+#messagesContainer {
+  width: 90%;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+.messageLine {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #b3003b;
+  text-shadow: 2px 2px 6px #ffcccc, 0 0 10px #ff99cc;
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  display: inline-block;
+  line-height: 1.5em;
+}
+.word {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(20px);
+  animation: popWord 0.5s forwards;
+  margin-right: 0.25em;
+}
+@keyframes popWord {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  font-size: 25px;
+  animation: confettiAnim 2s forwards;
+}
+@keyframes confettiAnim {
+  0% { transform: translate(0,0) rotate(0deg); opacity:1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<img src="map.png" id="map" alt="Distance Map">
+<div id="messagesContainer"></div>
+
+<script>
+// Floating hearts & kisses
+const symbols = ["💖","💋","💕","💘","💞"];
+function createFloating() {
+  const f = document.createElement("div");
+  f.className = "floating " + (Math.random() > 0.5 ? "heart" : "kiss");
+  f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  f.style.left = Math.random()*100 + "vw";
+  f.style.top = Math.random()*100 + "vh";
+  f.style.fontSize = (24 + Math.random()*12) + "px";
+  f.style.animationDuration = (5 + Math.random()*4) + "s, " + (3 + Math.random()*2) + "s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(), 7000);
+}
+setInterval(createFloating, 300);
+
+// Messages array
+const messagesArr = [
+  "Across ~1500km, we’re always connected 💖",
+  "Distance may keep us apart",
+  "...but nothing can keep our hearts apart 💞",
+  "Every mile brings me closer to you 😘💋",
+  "All our future adventures are waiting just for us 🥰. I can't wait to hug you, tease you, and hold you close 💖😘",
+  "Thank you for being mine 💖💫"
+];
+
+const container = document.getElementById('messagesContainer');
+
+function showMessages(){
+  let i=0;
+  function showNext(){
+    if(i>=messagesArr.length){ burstConfetti(); return; }
+    const line = document.createElement('div');
+    line.className = 'messageLine';
+    const words = messagesArr[i].split(' ');
+    words.forEach((w,j)=>{
+      const span = document.createElement('span');
+      span.className='word';
+      span.textContent=w;
+      span.style.animationDelay = (j*0.25)+'s';
+      line.appendChild(span);
+      line.appendChild(document.createTextNode(' ')); // ensures spacing
+    });
+    container.appendChild(line);
+    line.style.opacity = '1';
+    setTimeout(()=>{ i++; showNext(); }, words.length*250 + 500);
+  }
+  showNext();
+}
+
+// Confetti burst function
+function burstConfetti(){
+  for(let k=0;k<50;k++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    const x = (Math.random()-0.5)*400 + 'px';
+    const y = (Math.random()-0.5)*400 + 'px';
+    c.style.setProperty('--x',x);
+    c.style.setProperty('--y',y);
+    c.style.left = window.innerWidth/2 + 'px';
+    c.style.top = window.innerHeight/2 + 'px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+// Start messages after page load
+window.onload = () => { showMessages(); };
+</script>
+
+</body>
+</html>

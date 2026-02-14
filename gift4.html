@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift 4 - Virtual Cake 🎂</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe6e6, #fff0eb);
+    overflow-y: auto;
+    text-align: center;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Floating hearts & kisses */
+  .floating {
+    position: absolute;
+    font-size: 28px;
+    animation: floatUp 6s linear infinite, sway 3s ease-in-out infinite alternate;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 2px 2px 3px #800000;
+  }
+  .heart { color: #ff004d; }
+  .kiss { color: #cc0000; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+
+  @keyframes sway {
+    0% { transform: translateX(0px) rotate(-10deg); }
+    50% { transform: translateX(10px) rotate(10deg); }
+    100% { transform: translateX(0px) rotate(-10deg); }
+  }
+
+  h1 {
+    color: #990033;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.5em;
+    font-weight: 800;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px #ffcccc;
+    position: relative;
+    z-index: 2;
+  }
+
+  #cakeContainer {
+    display: inline-block;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  #cake {
+    width: 300px;
+    border-radius: 12px;
+    animation: danceCake 2s ease-in-out infinite alternate;
+  }
+
+  /* Cake dance animation */
+  @keyframes danceCake {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    25% { transform: translateY(-8px) rotate(2deg); }
+    50% { transform: translateY(5px) rotate(-1deg); }
+    75% { transform: translateY(-5px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    font-size: 30px;
+    animation: explode 1s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes explode {
+    0% { transform: scale(0.5) translate(0,0); opacity:1; }
+    100% { transform: scale(1.8) translate(var(--x), var(--y)); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Here’s a virtual calorie-free cake for you 🎂</h1>
+
+<div id="cakeContainer" onclick="cakeClicked()">
+  <img src="cake.png" id="cake" alt="Virtual Cake">
+</div>
+
+<script>
+// Floating hearts & kisses
+const symbols = ["💖","💋","💕","💘","💞"];
+function createFloating() {
+  const f = document.createElement("div");
+  f.className = "floating " + (Math.random() > 0.5 ? "heart" : "kiss");
+  f.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  f.style.left = Math.random()*90 + "vw";
+  f.style.top = Math.random()*90 + "vh";
+  f.style.fontSize = (24 + Math.random()*12) + "px";
+  f.style.animationDuration = (5 + Math.random()*4) + "s, " + (3 + Math.random()*2) + "s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(), 7000);
+}
+setInterval(createFloating, 400);
+
+// Confetti on cake click
+function cakeClicked() {
+  for(let i=0;i<50;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.textContent = "💖";
+    const x = (Math.random() - 0.5) * 400 + "px";
+    const y = (Math.random() - 0.5) * 400 + "px";
+    c.style.setProperty('--x', x);
+    c.style.setProperty('--y', y);
+    c.style.left = window.innerWidth/2 + "px";
+    c.style.top = window.innerHeight/2 + "px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
